@@ -65,7 +65,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important; animation:none!important} .soft-reveal{opacity:1!important; transform:none!important} }
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3{font-family:"Archivo",sans-serif;letter-spacing:-.02em;font-weight:700}
 .serif-i{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:0}
 img{max-width:100%;display:block}
@@ -152,6 +152,25 @@ nav.links a:hover{color:var(--ink);background:var(--surface-2)}
   header.site.scrolled .nav-shell{gap:8px;padding-left:12px}
   header.site.scrolled .nav-cta .btn-teal{padding:9px 13px}
   header.site.scrolled .brand .bname{font-size:.95rem}
+}
+/* Phones (≤480px): the header row must fit the viewport exactly — brand,
+   CTA and hamburger side by side with nothing pushed off-screen. The phone
+   number stays hidden (it lives in the menu panel and the sticky bar), the
+   logo mark, wordmark, gaps and CTA all shrink, and the hamburger keeps a
+   full tap target inside the right edge. These rules come after the ≤640px
+   and ≤380px blocks and repeat the .scrolled selectors so the floating-pill
+   state cannot re-inflate the row. */
+@media (max-width:480px){
+  header.site{padding:10px 8px 0}
+  .nav-shell{gap:6px;padding:9px 8px}
+  header.site.scrolled .nav-shell{gap:6px;padding:6px 6px 6px 8px}
+  .brand{gap:7px;min-width:0}
+  .brand .mark,header.site.scrolled .brand .mark{width:28px;height:28px}
+  .brand .bname,header.site.scrolled .brand .bname{font-size:.92rem}
+  .nav-cta{min-width:0}
+  .nav-cta .btn-teal,header.site.scrolled .nav-cta .btn-teal{padding:8px 10px;font-size:.8rem;min-height:2.5rem}
+  .nav-toggle{width:42px;height:42px;min-height:42px}
+  .mobile-menu{left:8px;right:8px}
 }
 
 /* ---------- hero ---------- */
